@@ -351,6 +351,16 @@ bool HDMIOutputControllerListener::hasHDCPStatusChanged() const {
     return m_hdcpStatusChanged;
 }
 
+bool HDMIOutputControllerListener::getLastHPDState() const {
+    std::lock_guard<std::mutex> lock(mHPDStateMutex);
+    return m_hpdState;
+}
+
+::com::rdk::hal::hdmioutput::HDCPStatus HDMIOutputControllerListener::getLastHDCPStatus() const {
+    std::lock_guard<std::mutex> lock(mHDCPStatusMutex);
+    return m_hdcpStatus;
+}
+
 bool HDMIOutputControllerListener::hasEDIDReceived() const {
     std::lock_guard<std::mutex> lock(mEDIDMutex);
     return m_edidReceived;
