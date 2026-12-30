@@ -511,6 +511,10 @@ public:
     bool hasHDCPStatusChanged() const;
     bool hasEDIDReceived() const;
 
+    // Most recent value delivered by the callbacks; valid once the matching has*Changed() is true
+    bool getLastHPDState() const;
+    ::com::rdk::hal::hdmioutput::HDCPStatus getLastHDCPStatus() const;
+
 private:
     sp<com::rdk::hal::hdmioutput::IHDMIOutput> mHDMIOutput;
 
